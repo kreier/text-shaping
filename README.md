@@ -1,5 +1,7 @@
 # text-shaping
 
+![GitHub License](https://img.shields.io/github/license/kreier/text-shaping)
+
 Test environment for rendering Asian fonts. Select the correct scriptag of [173 scripts](https://learn.microsoft.com/en-us/typography/opentype/spec/scripttags) and then the correct language tag for one of the [634 possible languages](https://learn.microsoft.com/en-us/typography/opentype/spec/languagetags) used.
 
 ``` py
