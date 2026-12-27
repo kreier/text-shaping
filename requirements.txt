@@ -1,2 +1,5 @@
-fpdf2
-uharfbuzz
+# Pinned minimum versions for reproducible text-shaping checks
+fpdf2>=2.8.0
+uharfbuzz>=0.39.0
+fonttools>=4.50.0
+pypdf>=4.0.0

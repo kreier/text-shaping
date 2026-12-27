@@ -39,6 +39,23 @@ Tests rendering modifier letter prime (`U+02B9`) with `fpdf2` and compares again
 
 Inspects raw HarfBuzz glyph shaping output (`gid`, `cluster`, `advanceWidth`, offsets) for Khmer text using `uharfbuzz`. See [reportlab/shaping.py](reportlab/shaping.py).
 
+## Additional Scripts
+
+Test templates are included for additional complex scripts (they write PDFs to `output/` and skip gracefully if the listed font is not present in `fonts/`):
+
+- **Thai** ([thai/](thai/README.md)): `script="thai"`, `language="tha"` (`NotoSansThai-Regular.ttf`)
+- **Myanmar** ([myanmar/](myanmar/README.md)): `script="mymr"`, `language="mya"` (`NotoSansMyanmar-Regular.ttf`)
+- **Devanagari** ([devanagari/](devanagari/README.md)): `script="deva"`, `language="hin"` (`NotoSansDevanagari-Regular.ttf`)
+- **Arabic (RTL)** ([arabic/](arabic/README.md)): `script="arab"`, `language="ara"`, `direction="rtl"` (`NotoSansArabic-Regular.ttf`)
+
+## Tools & Verification
+
+- **Font metadata & table inspector:** `python3 scripts/inspect_fonts.py` prints format (`.ttf`/`.otf`), `unitsPerEm`, `GSUB`/`GPOS` script tags, and `U+02B9` coverage for every font in `fonts/`.
+- **Engine comparison:** `python3 scripts/compare_engines.py` compares `uharfbuzz` glyph/advance widths against `fpdf2` (unshaped vs. shaped) and detects optional engines (`reportlab`, `weasyprint`).
+- **Copy/paste extraction check:** `python3 scripts/verify_copy_paste.py khmer` checks generated Khmer PDFs with `pypdf` for the known `/ActualText` ligature extraction caveat (pass `--strict` to fail on mismatches).
+- **`U+02B9` font fallback check:** `python3 english/check_u02b9_fallback.py` scans `fonts/` for `U+02B9` and demonstrates `fpdf2.set_fallback_fonts()` when a covering font is present.
+- **CI workflow:** [.github/workflows/test.yml](.github/workflows/test.yml) runs syntax checks, font inspection, engine comparison, fallback checks, and copy/paste verification on Python 3.11–3.13, uploading any generated `output/` files as artifacts.
+
 ## Discoveries & References
 
 A write-up of the findings across `fpdf2`, `uharfbuzz`/HarfBuzz, ReportLab, Noto vs. other Khmer fonts, and `U+02B9` is available in [docs/discoveries.md](docs/discoveries.md).

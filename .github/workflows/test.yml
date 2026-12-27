@@ -1,0 +1,72 @@
+name: Text Shaping Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Syntax check all Python scripts
+        run: |
+          python -m py_compile \
+            khmer/stringwidth.py \
+            sinhala/stringwidth.py \
+            thai/stringwidth.py \
+            myanmar/stringwidth.py \
+            devanagari/stringwidth.py \
+            arabic/stringwidth.py \
+            english/modifier_letter_prime.py \
+            english/print_unicode_sequence.py \
+            english/check_u02b9_fallback.py \
+            reportlab/shaping.py \
+            scripts/inspect_fonts.py \
+            scripts/compare_engines.py \
+            scripts/verify_copy_paste.py
+
+      - name: Inspect fonts
+        run: python scripts/inspect_fonts.py
+
+      - name: Compare shaping engines (Khmer)
+        run: python scripts/compare_engines.py
+
+      - name: Check U+02B9 fallback coverage
+        run: python english/check_u02b9_fallback.py
+
+      - name: Verify copy/paste extraction on Khmer PDFs
+        run: python scripts/verify_copy_paste.py khmer
+
+      - name: Check optional script tests (skip if font absent)
+        run: |
+          python thai/stringwidth.py
+          python myanmar/stringwidth.py
+          python devanagari/stringwidth.py
+          python arabic/stringwidth.py
+
+      - name: Upload generated outputs
+        if: always() && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: text-shaping-outputs
+          path: output/
+          if-no-files-found: ignore
