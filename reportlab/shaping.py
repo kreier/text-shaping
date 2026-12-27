@@ -1,22 +1,17 @@
-#!/bin/env python
+#!/usr/bin/env python3
+from pathlib import Path
+
 import uharfbuzz as hb
 
-if False:
-    import sys
-    fontfile = sys.argv[1]
-    text = sys.argv[2]
-else:
-    # fontfile = '/home/robin/devel/reportlab/REPOS/reportlab/tmp/NotoSansKhmer/NotoSansKhmer-Regular.ttf'
-    fontfile = "../fonts/NotoKhmer.ttf"
-    # fontfile = "../fonts/Khmer-Regular.ttf"
-    #1786 Khmer Letter Cha
-    #17D2 Khmer Sign Coeng
-    #1793 Khmer Letter No
-    #17B6 Khmer Vowel Sign Aa
-    #17C6 Khmer Sign Nikahit
-    text = '\u1786\u17D2\u1793\u17B6\u17C6'
-    # strings:    years,  alone,    1st year, sword,  fork
-    teststrings = ["ឆ្នាំ", "ម្នាក់ ឯង", "ឆ្នាំទី១", "ដង្កាវ", "ង្គ្រា", "\u1786\u17d2\u1789\u17B6\u17c6", "\u1786\u17D2\u1793\u17B6\u17C6"]
+FONTS_DIR = Path(__file__).resolve().parent.parent / "fonts"
+fontfile = str(FONTS_DIR / "NotoKhmer.ttf")
+
+# U+1786 Khmer Letter Cha
+# U+17D2 Khmer Sign Coeng
+# U+1793 Khmer Letter No
+# U+17B6 Khmer Vowel Sign Aa
+# U+17C6 Khmer Sign Nikahit
+text = "\u1786\u17D2\u1793\u17B6\u17C6"
 
 blob = hb.Blob.from_file_path(fontfile)
 face = hb.Face(blob)

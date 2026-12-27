@@ -1,4 +1,10 @@
+from pathlib import Path
+
 from fpdf import FPDF
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+FONTS_DIR = SCRIPT_DIR.parent / "fonts"
+
 fontname = ["NotoSinhala.ttf"]
 # strings:        years,  BCE,   
 teststrings = ["අවුරුදු", "බී.සී.ඊ."]
@@ -21,11 +27,11 @@ for typeface in fontname:
     pdf = FPDF(orientation="P", unit="mm", format="A4")
     pdf.add_page()
     pdf.c_margin = 0
-    pdf.add_font("noto", style="", fname="../fonts/" + typeface)
+    pdf.add_font("noto", style="", fname=str(FONTS_DIR / typeface))
     info("Rendering without shape engine:")
     render_strings(teststrings)
     info("Now activating the shape engine and try this again:")
-    pdf.set_text_shaping(use_shaping_engine=True, script="khmr", language="khm")
+    pdf.set_text_shaping(use_shaping_engine=True, script="sinh", language="sin")
     render_strings(teststrings)
     render_strings([''.join(teststrings)])     
-    pdf.output("fpdf2_stringwidth" + typeface + ".pdf")
+    pdf.output(str(SCRIPT_DIR / f"fpdf2_stringwidth{typeface}.pdf"))

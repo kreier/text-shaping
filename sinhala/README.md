@@ -1,9 +1,13 @@
-# text-shaping Khmer
+# text-shaping Sinhala
 
-With Noto fonts the returned width does not match with the actual font width after being processed by a font shaper like harfbuzz. A result with NotoSansKhmer-regular looks like this:
+Tests rendering Sinhala strings (`අවුරුදු`, `බී.සී.ඊ.`) with `fpdf2` and `NotoSinhala.ttf`, comparing output with and without the shaping engine enabled.
 
-![Noto sans](../docs/NotoSans.png)
+```python
+pdf.set_text_shaping(use_shaping_engine=True, script="sinh", language="sin")
+```
 
-The expected result is shown here with a Google font in Khmer regular:
+Run:
 
-![Google font](../docs/GoogleFont.png)
+```sh
+python3 sinhala/stringwidth.py
+```
